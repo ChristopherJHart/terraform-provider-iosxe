@@ -11,6 +11,7 @@ attributes:
     type: String
   - yang_name: band
     tf_name: band
+    mandatory: true
     type: String
     enum_values: [dot11-2-dot-4-ghz-band, dot11-5-ghz-band, dot11-6-ghz-band]
     example: dot11-5-ghz-band
@@ -86,6 +87,10 @@ attributes:
     tf_name: band_select_client_rssi
     type: Int64
     example: -70
+  - yang_name: band-select-client-mid-rssi
+    tf_name: band_select_client_mid_rssi
+    type: Int64
+    example: -60
   - yang_name: band-select-cycle-count
     tf_name: band_select_cycle_count
     type: Int64
@@ -111,6 +116,16 @@ attributes:
         id: true
         type: Int64
         example: 36
+  - yang_name: rf-mcs-entries/rf-mcs-entry
+    tf_name: mcs_rates
+    type: List
+    description: 802.11n MCS data rates enabled for this profile. The controller requires at least one before the profile can be enabled.
+    attributes:
+      - yang_name: rf-index
+        tf_name: index
+        id: true
+        type: Int64
+        example: 0
   - yang_name: coverage-data-packet-rssi-threshold
     tf_name: coverage_data_rssi_threshold
     type: Int64

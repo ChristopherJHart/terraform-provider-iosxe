@@ -16,6 +16,7 @@ resource "iosxe_wireless_rf_profile" "example" {
   data_rate_48m                  = "apf-tx-rate-supported"
   data_rate_54m                  = "apf-tx-rate-supported"
   band_select_client_rssi        = -70
+  band_select_client_mid_rssi    = -60
   band_select_cycle_count        = 3
   band_select_cycle_threshold    = 300
   band_select_expire_dual_band   = 80
@@ -23,6 +24,11 @@ resource "iosxe_wireless_rf_profile" "example" {
   dca_allowed_channels = [
     {
       channel = 36
+    }
+  ]
+  mcs_rates = [
+    {
+      index = 0
     }
   ]
   coverage_data_rssi_threshold  = -75

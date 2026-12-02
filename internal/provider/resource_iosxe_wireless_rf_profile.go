@@ -91,7 +91,7 @@ func (r *WirelessRFProfileResource) Schema(ctx context.Context, req resource.Sch
 			},
 			"band": schema.StringAttribute{
 				MarkdownDescription: helpers.NewAttributeDescription("Configure the radio type for this profile.").AddStringEnumDescription("dot11-2-dot-4-ghz-band", "dot11-5-ghz-band", "dot11-6-ghz-band").String,
-				Optional:            true,
+				Required:            true,
 				Validators: []validator.String{
 					stringvalidator.OneOf("dot11-2-dot-4-ghz-band", "dot11-5-ghz-band", "dot11-6-ghz-band"),
 				},
@@ -195,6 +195,13 @@ func (r *WirelessRFProfileResource) Schema(ctx context.Context, req resource.Sch
 					int64validator.Between(-90, 20),
 				},
 			},
+			"band_select_client_mid_rssi": schema.Int64Attribute{
+				MarkdownDescription: helpers.NewAttributeDescription("Configure medium mobile station Received Signal Strength Indicator(RSSI) threshold in dBm. Mobile station between this value and cldband_select_client_rssi will be recorded in suppressed table but will not be denied. The mobile station having RSSI stronger this value will be recorded and denied.").AddIntegerRangeDescription(-90, 20).String,
+				Optional:            true,
+				Validators: []validator.Int64{
+					int64validator.Between(-90, 20),
+				},
+			},
 			"band_select_cycle_count": schema.Int64Attribute{
 				MarkdownDescription: helpers.NewAttributeDescription("Configure maximum number of cycles not responding.").AddIntegerRangeDescription(1, 10).String,
 				Optional:            true,
@@ -233,6 +240,21 @@ func (r *WirelessRFProfileResource) Schema(ctx context.Context, req resource.Sch
 							Required:            true,
 							Validators: []validator.Int64{
 								int64validator.Between(0, 4294967295),
+							},
+						},
+					},
+				},
+			},
+			"mcs_rates": schema.ListNestedAttribute{
+				MarkdownDescription: helpers.NewAttributeDescription("802.11n MCS data rates enabled for this profile. The controller requires at least one before the profile can be enabled.").String,
+				Optional:            true,
+				NestedObject: schema.NestedAttributeObject{
+					Attributes: map[string]schema.Attribute{
+						"index": schema.Int64Attribute{
+							MarkdownDescription: helpers.NewAttributeDescription("Identifies the Modulation and Coding Scheme (MCS) data rate for a particular RF(Radio-Frequency) profile.").AddIntegerRangeDescription(0, 31).String,
+							Required:            true,
+							Validators: []validator.Int64{
+								int64validator.Between(0, 31),
 							},
 						},
 					},

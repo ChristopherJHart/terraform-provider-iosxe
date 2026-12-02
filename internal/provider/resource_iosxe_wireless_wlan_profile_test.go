@@ -106,6 +106,7 @@ func testAccIosxeWirelessWLANProfileConfig_minimum() string {
 	config := `resource "iosxe_wireless_wlan_profile" "test" {` + "\n"
 	config += `	profile_name = "S1-CORP-PSK"` + "\n"
 	config += `	wlan_id = 10` + "\n"
+	config += `	ssid = "S1-CORP-PSK"` + "\n"
 	config += `}` + "\n"
 	return config
 }

@@ -15,6 +15,7 @@ attributes:
     example: 10
   - yang_name: apf-vap-id-data/ssid
     tf_name: ssid
+    mandatory: true
     example: S1-CORP-PSK
   - yang_name: apf-vap-id-data/wlan-status
     tf_name: wlan_status

@@ -136,6 +136,10 @@ func (d *WirelessRFProfileDataSource) Schema(ctx context.Context, req datasource
 				MarkdownDescription: "Configure minimum mobile station Received Signal Strength Indicator(RSSI) threshold in dBm. Mobile stations having RSSI below this value will not be recorded in the suppressed table. This configuration filters out far away mobile stations with weaker signal strength. This will limit the number of mobile stations on the table to a reasonable amount.",
 				Computed:            true,
 			},
+			"band_select_client_mid_rssi": schema.Int64Attribute{
+				MarkdownDescription: "Configure medium mobile station Received Signal Strength Indicator(RSSI) threshold in dBm. Mobile station between this value and cldband_select_client_rssi will be recorded in suppressed table but will not be denied. The mobile station having RSSI stronger this value will be recorded and denied.",
+				Computed:            true,
+			},
 			"band_select_cycle_count": schema.Int64Attribute{
 				MarkdownDescription: "Configure maximum number of cycles not responding.",
 				Computed:            true,
@@ -159,6 +163,18 @@ func (d *WirelessRFProfileDataSource) Schema(ctx context.Context, req datasource
 					Attributes: map[string]schema.Attribute{
 						"channel": schema.Int64Attribute{
 							MarkdownDescription: "Configure the channel number in allowed channel list",
+							Computed:            true,
+						},
+					},
+				},
+			},
+			"mcs_rates": schema.ListNestedAttribute{
+				MarkdownDescription: "802.11n MCS data rates enabled for this profile. The controller requires at least one before the profile can be enabled.",
+				Computed:            true,
+				NestedObject: schema.NestedAttributeObject{
+					Attributes: map[string]schema.Attribute{
+						"index": schema.Int64Attribute{
+							MarkdownDescription: "Identifies the Modulation and Coding Scheme (MCS) data rate for a particular RF(Radio-Frequency) profile.",
 							Computed:            true,
 						},
 					},

@@ -52,11 +52,13 @@ func TestAccDataSourceIosxeWirelessRFProfile(t *testing.T) {
 	checks = append(checks, resource.TestCheckResourceAttr("data.iosxe_wireless_rf_profile.test", "data_rate_48m", "apf-tx-rate-supported"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.iosxe_wireless_rf_profile.test", "data_rate_54m", "apf-tx-rate-supported"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.iosxe_wireless_rf_profile.test", "band_select_client_rssi", "-70"))
+	checks = append(checks, resource.TestCheckResourceAttr("data.iosxe_wireless_rf_profile.test", "band_select_client_mid_rssi", "-60"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.iosxe_wireless_rf_profile.test", "band_select_cycle_count", "3"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.iosxe_wireless_rf_profile.test", "band_select_cycle_threshold", "300"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.iosxe_wireless_rf_profile.test", "band_select_expire_dual_band", "80"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.iosxe_wireless_rf_profile.test", "band_select_expire_suppression", "30"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.iosxe_wireless_rf_profile.test", "dca_allowed_channels.0.channel", "36"))
+	checks = append(checks, resource.TestCheckResourceAttr("data.iosxe_wireless_rf_profile.test", "mcs_rates.0.index", "0"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.iosxe_wireless_rf_profile.test", "coverage_data_rssi_threshold", "-75"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.iosxe_wireless_rf_profile.test", "coverage_voice_rssi_threshold", "-75"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.iosxe_wireless_rf_profile.test", "coverage_level_global", "5"))
@@ -107,12 +109,16 @@ func testAccDataSourceIosxeWirelessRFProfileConfig() string {
 	config += `	data_rate_48m = "apf-tx-rate-supported"` + "\n"
 	config += `	data_rate_54m = "apf-tx-rate-supported"` + "\n"
 	config += `	band_select_client_rssi = -70` + "\n"
+	config += `	band_select_client_mid_rssi = -60` + "\n"
 	config += `	band_select_cycle_count = 3` + "\n"
 	config += `	band_select_cycle_threshold = 300` + "\n"
 	config += `	band_select_expire_dual_band = 80` + "\n"
 	config += `	band_select_expire_suppression = 30` + "\n"
 	config += `	dca_allowed_channels = [{` + "\n"
 	config += `		channel = 36` + "\n"
+	config += `	}]` + "\n"
+	config += `	mcs_rates = [{` + "\n"
+	config += `		index = 0` + "\n"
 	config += `	}]` + "\n"
 	config += `	coverage_data_rssi_threshold = -75` + "\n"
 	config += `	coverage_voice_rssi_threshold = -75` + "\n"
